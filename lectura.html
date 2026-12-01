@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Anti-Edipo · lectura cerrada</title>
+<!-- Lectura cerrada: pasajes para leer en voz alta y comentar en el taller.
+     La guía vive en lectura/capN.md y solo trae, de cada pasaje, sus palabras de inicio y de cierre.
+     El texto del pasaje se recorta aquí, al cargar la página, de anti-edipo.md (el mismo archivo que usa el lector). -->
+<script src="marked.umd.js"></script>
+<style>
+  :root{
+    --paper:#ffffff; --panel:#f7f6f2; --line:#e3dfd3; --ink:#2b2c22; --ink-dim:#6f6f5c;
+    --moss:#586a45; --steel:#4f6b82; --warm:#b06a36;
+    --mono: "Fira Code", ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
+    --r:2px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:calc(var(--hdr, 49px) + 14px)}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--mono); font-size:12px; line-height:1.5}
+
+  header{
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap; row-gap:8px;
+    padding:10px 16px; border-bottom:1px solid var(--line); background:var(--paper);
+  }
+  #marca{margin:0; font-size:12px; font-weight:600; letter-spacing:.18em; white-space:nowrap}
+  #marca a{color:inherit; text-decoration:none}
+  #marca a:hover{color:var(--moss)}
+  #estado{color:var(--ink-dim); font-size:11px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .acciones{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .btn, select{
+    font-family:var(--mono); font-size:11px; letter-spacing:.03em; cursor:pointer;
+    border-radius:var(--r); padding:6px 10px; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink); text-decoration:none; display:inline-block;
+  }
+  .btn:hover, select:hover{border-color:var(--moss); color:var(--moss)}
+  .btn[aria-pressed="true"]{background:var(--moss); color:#fff; border-color:var(--moss)}
+  #toggleToc{display:none}
+
+  main{display:flex; align-items:flex-start; max-width:1180px; margin:0 auto}
+  nav#toc{
+    position:sticky; top:var(--hdr, 49px); width:250px; flex:none; max-height:calc(100vh - var(--hdr, 49px)); overflow-y:auto;
+    padding:22px 12px 40px 16px; border-right:1px solid var(--line);
+  }
+  #toc h2{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-dim); font-weight:500; margin:0 0 10px}
+  #toc ol{list-style:none; margin:0; padding:0}
+  #toc li{margin:0 0 2px}
+  #toc a{display:block; color:var(--ink); text-decoration:none; padding:4px 6px; border-radius:var(--r); line-height:1.35}
+  #toc a:hover{background:var(--panel); color:var(--moss)}
+  #toc ol ol{margin:2px 0 8px 10px; border-left:1px solid var(--line)}
+  #toc ol ol a{font-size:11px; color:var(--ink-dim); padding:2px 8px}
+
+  article{flex:1; min-width:0; padding:28px 40px 120px}
+  #doc{max-width:72ch; margin:0 auto; font-family:var(--serif); font-size:17px; line-height:1.7}
+  #doc h1{font-size:1.7em; line-height:1.2; margin:0 0 .5em; font-weight:600}
+  #doc h2{font-size:1.4em; line-height:1.25; margin:2.4em 0 .5em; padding-top:.8em; border-top:1px solid var(--line); font-weight:600}
+  #doc h3{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--moss); margin:2.4em 0 .7em}
+  #doc p{margin:0 0 1em; hyphens:auto}
+  #doc ul{margin:0 0 1.2em; padding-left:1.2em}
+  #doc li{margin:0 0 .45em}
+  #doc hr{border:0; margin:0}
+  #doc a{color:var(--steel); text-decoration-thickness:1px; text-underline-offset:2px}
+  #doc a.pag{text-decoration-style:dotted; white-space:nowrap}
+  #doc p.limites{font-family:var(--mono); font-size:11px; color:var(--ink-dim); margin-bottom:.6em}
+  #doc blockquote.pasaje{
+    border-left:3px solid var(--moss); margin:.4em 0 1.2em; padding:.9em 1.1em; background:var(--panel);
+    border-radius:0 var(--r) var(--r) 0; color:var(--ink);
+  }
+  #doc blockquote.pasaje p{margin:0}
+  #doc blockquote.pasaje .cuenta{display:block; margin-top:.7em; font-family:var(--mono); font-size:10px; color:var(--ink-dim); letter-spacing:.04em}
+  #doc blockquote.pasaje.falta{border-left-color:var(--warm); font-family:var(--mono); font-size:12px; color:var(--ink-dim)}
+  #doc table{border-collapse:collapse; font-size:.86em; margin:1em 0; width:100%}
+  #doc th, #doc td{border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top}
+  #doc th{background:var(--panel); font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.06em}
+  #aviso{max-width:72ch; margin:0 auto 18px; font-family:var(--mono); font-size:11px; color:var(--ink-dim); border:1px solid var(--line); border-radius:var(--r); padding:10px 12px; background:var(--panel)}
+
+  /* modo proyección: solo títulos de pasaje y pasajes, letra grande */
+  body.proyeccion #doc{font-size:23px; max-width:60ch}
+  body.proyeccion #doc ul, body.proyeccion #doc > p:not(.limites), body.proyeccion #doc table, body.proyeccion #aviso{display:none}
+
+  @media (max-width: 900px){
+    #toggleToc{display:inline-block}
+    #estado{display:none}
+    nav#toc{position:fixed; left:0; top:var(--hdr, 49px); bottom:0; z-index:4; background:var(--paper); width:min(300px, 86vw); max-height:none; transform:translateX(-100%); transition:transform .15s; box-shadow:2px 0 12px rgba(0,0,0,.06)}
+    body.toc-abierto nav#toc{transform:none}
+    article{padding:22px 16px 100px}
+    #doc{font-size:16.5px}
+    body.proyeccion #doc{font-size:19px}
+  }
+  @media (prefers-reduced-motion: reduce){ nav#toc{transition:none} }
+</style>
+</head>
+<body>
+  <header>
+    <h1 id="marca"><a href="index.html">EL ANTI-EDIPO</a> · lectura cerrada</h1>
+    <div id="estado"></div>
+    <div class="acciones">
+      <button id="toggleToc" class="btn" type="button">índice</button>
+      <select id="cap" aria-label="Capítulo">
+        <option value="2">II · Psicoanálisis y familiarismo</option>
+      </select>
+      <button id="proyeccion" class="btn" type="button" aria-pressed="false" title="Muestra solo los pasajes, en letra grande, para leerlos en pantalla compartida">solo pasajes</button>
+      <a class="btn" href="index.html" target="ae-lector" title="Abrir el lector">lector</a>
+    </div>
+  </header>
+  <main>
+    <nav id="toc" aria-label="Secciones"><h2>Secciones</h2><ol id="tocLista"></ol></nav>
+    <article>
+      <div id="aviso">Cada pasaje se recorta del texto del lector al abrir esta página. Las páginas son de la edición Paidós y abren el lector en ese punto. Los resúmenes y las guías de lectura son interpretación; los ejemplos cotidianos de los resúmenes no están en el libro.</div>
+      <div id="doc"></div>
+    </article>
+  </main>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LECTOR = 'ae-lector';
+  try { window.name = 'ae-lectura'; } catch(e){}
+
+  /*NUCLEO*/
+  // Texto del libro sin anclas de página ni llamadas de nota, en una sola línea.
+  function limpiarLibro(t){
+    return t.replace(/<!--\s*p\.\s*\d+\s*-->/g, ' ')
+            .replace(/\[\^[^\]]+\]/g, '')
+            .replace(/\s+/g, ' ');
+  }
+  // Versión para comparar (sin cursivas, comillas ni mayúsculas) y, por cada carácter, su posición en el original.
+  function indicePlano(t){
+    let salida = '', pos = [], previoEspacio = true;
+    for (let i = 0; i < t.length; i++){
+      let c = t[i];
+      if ('*_«»“”"\''.includes(c)) continue;
+      if (/\s/.test(c)){ if (previoEspacio) continue; c = ' '; previoEspacio = true; }
+      else previoEspacio = false;
+      salida += c.toLowerCase(); pos.push(i);
+    }
+    return { plano: salida, pos };
+  }
+  function plano(s){ return indicePlano(s).plano.trim(); }
+  const MAX = 4000;
+  function extraer(libro, idx, desde, hasta){
+    const ini = idx.plano.indexOf(plano(desde));
+    if (ini < 0) return null;
+    const h = plano(hasta);
+    let fin = idx.plano.indexOf(h, ini);
+    if (fin < 0) return null;
+    fin += h.length;
+    const a = idx.pos[ini]; let b = idx.pos[fin - 1] + 1;
+    while (b < libro.length && '.?!»”*)'.includes(libro[b])) b++;
+    if (b - a > MAX) return null;
+    return libro.slice(a, b).trim();
+  }
+  const RE_PASAJE = /<!-- PASAJE desde="([^"]+)" hasta="([^"]+)" -->\n[\s\S]*?<!-- \/PASAJE -->/g;
+  // Sustituye cada bloque PASAJE de la guía por el texto recortado del libro.
+  function insertarPasajes(guia, libroCrudo){
+    const libro = limpiarLibro(libroCrudo), idx = indicePlano(libro);
+    let hechos = 0, fallos = 0;
+    const md = guia.replace(RE_PASAJE, (_, desde, hasta)=>{
+      const t = extraer(libro, idx, desde, hasta);
+      if (!t){ fallos++; return '<blockquote class="pasaje falta">No se pudo recortar este pasaje. Léelo en el lector, en la página indicada.</blockquote>'; }
+      hechos++;
+      return '<blockquote class="pasaje" data-palabras="' + t.split(/\s+/).length + '">\n\n' + t + '\n\n</blockquote>';
+    });
+    return { md, hechos, fallos };
+  }
+  /*FIN-NUCLEO*/
+
+  function slug(s){
+    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  const RE_PAG = /\b(pp?)\.\s(\d{1,3})(?:\s*[–-]\s*\d{1,3})?/g;
+  function enlazarPaginas(root){
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement.closest('a, code, h1, blockquote') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    const nodos = []; while (tw.nextNode()) nodos.push(tw.currentNode);
+    for (const n of nodos){
+      const t = n.nodeValue; RE_PAG.lastIndex = 0;
+      if (!RE_PAG.test(t)) continue;
+      RE_PAG.lastIndex = 0;
+      const frag = document.createDocumentFragment(); let i = 0, m;
+      while ((m = RE_PAG.exec(t))){
+        const p = +m[2]; if (p < 8 || p > 413) continue;
+        frag.append(t.slice(i, m.index));
+        const a = document.createElement('a');
+        a.href = 'index.html#p-' + p; a.target = LECTOR; a.className = 'pag';
+        a.title = 'Abrir el lector en la p. ' + p; a.textContent = m[0];
+        frag.append(a); i = m.index + m[0].length;
+      }
+      frag.append(t.slice(i)); n.replaceWith(frag);
+    }
+  }
+
+  function preparar(doc){
+    // cuenta de palabras bajo cada pasaje
+    doc.querySelectorAll('blockquote.pasaje[data-palabras]').forEach(b=>{
+      const s = document.createElement('span'); s.className = 'cuenta';
+      s.textContent = b.dataset.palabras + ' palabras';
+      (b.querySelector('p') || b).append(s);
+    });
+    // la línea «Desde … hasta …» que precede a cada pasaje
+    doc.querySelectorAll('blockquote.pasaje').forEach(b=>{
+      const p = b.previousElementSibling;
+      if (p && p.tagName === 'P' && /^Desde\s/.test(p.textContent)) p.classList.add('limites');
+    });
+    // índice: secciones (h2) y pasajes (h3)
+    const lista = $('tocLista'); lista.innerHTML = '';
+    let li = null, sub = null;
+    doc.querySelectorAll('h2, h3').forEach(h=>{
+      h.id = slug(h.textContent);
+      const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent;
+      a.addEventListener('click', ()=> document.body.classList.remove('toc-abierto'));
+      if (h.tagName === 'H2'){
+        li = document.createElement('li'); li.append(a); lista.append(li); sub = null;
+      } else if (li){
+        if (!sub){ sub = document.createElement('ol'); li.append(sub); }
+        const l = document.createElement('li'); l.append(a); sub.append(l);
+      }
+    });
+    enlazarPaginas(doc);
+  }
+
+  async function cargar(cap){
+    $('estado').textContent = 'cargando…';
+    try {
+      const [guia, libro] = await Promise.all([
+        fetch('lectura/cap' + cap + '.md').then(r=>{ if (!r.ok) throw new Error('guía'); return r.text(); }),
+        fetch('anti-edipo.md').then(r=>{ if (!r.ok) throw new Error('libro'); return r.text(); })
+      ]);
+      const r = insertarPasajes(guia, libro);
+      const doc = $('doc');
+      doc.innerHTML = marked.parse(r.md);
+      preparar(doc);
+      $('estado').textContent = r.hechos + ' pasajes' + (r.fallos ? ' · ' + r.fallos + ' sin recortar' : '');
+      if (location.hash){ const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+    } catch(e){
+      $('estado').textContent = 'no se pudo cargar';
+      $('doc').innerHTML = '<p>No se pudo cargar la guía o el texto del libro. Esta página necesita abrirse desde el sitio publicado (o un servidor local), no como archivo suelto.</p>';
+    }
+  }
+
+  function medirCabecera(){
+    document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+  }
+  window.addEventListener('resize', medirCabecera); medirCabecera();
+  $('toggleToc').addEventListener('click', ()=> document.body.classList.toggle('toc-abierto'));
+  $('proyeccion').addEventListener('click', e=>{
+    const on = document.body.classList.toggle('proyeccion');
+    e.currentTarget.setAttribute('aria-pressed', on);
+  });
+  $('cap').addEventListener('change', e=> cargar(e.target.value));
+  cargar($('cap').value);
+})();
+</script>
+</body>
+</html>

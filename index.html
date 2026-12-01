@@ -209,7 +209,7 @@
 
   .hide{display:none !important}
 
-  /* ---- explicación: desplegable con las páginas aparte (explicacion.html, matriz.html) ---- */
+  /* ---- explicación: desplegable con las páginas aparte (explicacion.html, matriz.html, lectura.html) ---- */
   #explicaWrap{position:relative}
   #explicaPanel{
     position:absolute; top:calc(100% + 6px); right:0; z-index:65;
@@ -464,10 +464,11 @@
       <button id="toggleGlos" title="Glosario y casos: índice en el panel lateral (términos subrayados con puntos, casos con doble línea)">glosario</button>
       <button id="toggleAna" title="Análisis: las premisas del texto, por tesis; la frase donde cada una se enuncia va resaltada">análisis</button>
       <span id="explicaWrap">
-        <button id="explica" title="Explicación y matriz de lectura: páginas aparte">explicación</button>
+        <button id="explica" title="Explicación, matriz de lectura y lectura cerrada: páginas aparte">explicación</button>
         <div id="explicaPanel" class="hide">
           <a id="irExplicacion" href="explicacion.html" target="ae-explicacion" title="Explicación sistemática por capítulo y sección (página aparte)">explicación por secciones<span>objetivo, argumentos, casos y lecturas de cada sección</span></a>
           <a id="irMatriz" href="matriz.html" target="ae-matriz" title="Párrafos para leer en voz alta, en español y francés, con interpretación (página aparte)">matriz de lectura<span>párrafos para leer en voz alta, en español y francés</span></a>
+          <a id="irLectura" href="lectura.html" target="ae-lectura" title="Pasajes del capítulo II para leer y comentar en grupo, con guía (página aparte)">lectura cerrada · cap. II<span>pasajes para comentar en grupo, con resumen y guía</span></a>
         </div>
       </span>
       <button id="tablet" title="Modo táctil: botón anotar fijo abajo y objetivos grandes">tablet</button>

@@ -245,7 +245,7 @@
     $('estado').textContent = 'cargando…';
     try {
       const [guia, libro] = await Promise.all([
-        fetch('lectura/cap' + cap + '.md').then(r=>{ if (!r.ok) throw new Error('guía'); return r.text(); }),
+        fetch('lectura/cap' + cap + '.md', { cache: 'no-cache' }).then(r=>{ if (!r.ok) throw new Error('guía'); return r.text(); }),
         fetch('anti-edipo.md').then(r=>{ if (!r.ok) throw new Error('libro'); return r.text(); })
       ]);
       const r = insertarPasajes(guia, libro);

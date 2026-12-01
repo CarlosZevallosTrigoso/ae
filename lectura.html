@@ -11,7 +11,7 @@
 <style>
   :root{
     --paper:#ffffff; --panel:#f7f6f2; --line:#e3dfd3; --ink:#2b2c22; --ink-dim:#6f6f5c;
-    --moss:#586a45; --steel:#4f6b82; --warm:#b06a36;
+    --moss:#586a45; --steel:#4f6b82; --warm:#b06a36; --rojo:#b3261e;
     --mono: "Fira Code", ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
     --serif: "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
     --r:2px;
@@ -70,6 +70,11 @@
   }
   #doc blockquote.pasaje p{margin:0}
   #doc blockquote.pasaje .cuenta{display:block; margin-top:.7em; font-family:var(--mono); font-size:10px; color:var(--ink-dim); letter-spacing:.04em}
+  #doc blockquote.pasaje.clave{border-left-color:var(--rojo); background:#fdf3f2}
+  #doc h3.clave{color:var(--rojo)}
+  #doc h3 .sello{display:inline-block; margin-left:.8em; padding:1px 6px; border:1px solid var(--rojo); border-radius:var(--r); color:var(--rojo); font-size:10px; letter-spacing:.1em}
+  #toc a.clave{color:var(--rojo)}
+  body.solo-clave #doc section.bloque:not(.clave){display:none}
   #doc blockquote.pasaje.falta{border-left-color:var(--warm); font-family:var(--mono); font-size:12px; color:var(--ink-dim)}
   #doc table{border-collapse:collapse; font-size:.86em; margin:1em 0; width:100%}
   #doc th, #doc td{border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top}
@@ -101,6 +106,7 @@
       <select id="cap" aria-label="Capítulo">
         <option value="2">II · Psicoanálisis y familiarismo</option>
       </select>
+      <button id="soloClave" class="btn" type="button" aria-pressed="false" title="Muestra solo los pasajes indispensables para seguir el argumento (en rojo)">indispensables</button>
       <button id="proyeccion" class="btn" type="button" aria-pressed="false" title="Muestra solo los pasajes, en letra grande, para leerlos en pantalla compartida">solo pasajes</button>
       <a class="btn" href="index.html" target="ae-lector" title="Abrir el lector">lector</a>
     </div>
@@ -108,7 +114,7 @@
   <main>
     <nav id="toc" aria-label="Secciones"><h2>Secciones</h2><ol id="tocLista"></ol></nav>
     <article>
-      <div id="aviso">Cada pasaje se recorta del texto del lector al abrir esta página. Las páginas son de la edición Paidós y abren el lector en ese punto. Los resúmenes y las guías de lectura son interpretación; los ejemplos cotidianos de los resúmenes no están en el libro.</div>
+      <div id="aviso">Cada pasaje se recorta del texto del lector al abrir esta página. Los pasajes en rojo son los indispensables para seguir el argumento. Las páginas son de la edición Paidós y abren el lector en ese punto. Los resúmenes y las guías de lectura son interpretación; los ejemplos cotidianos de los resúmenes no están en el libro.</div>
       <div id="doc"></div>
     </article>
   </main>
@@ -153,16 +159,16 @@
     if (b - a > MAX) return null;
     return libro.slice(a, b).trim();
   }
-  const RE_PASAJE = /<!-- PASAJE desde="([^"]+)" hasta="([^"]+)" -->\n[\s\S]*?<!-- \/PASAJE -->/g;
+  const RE_PASAJE = /<!-- PASAJE( clave)? desde="([^"]+)" hasta="([^"]+)" -->\n[\s\S]*?<!-- \/PASAJE -->/g;
   // Sustituye cada bloque PASAJE de la guía por el texto recortado del libro.
   function insertarPasajes(guia, libroCrudo){
     const libro = limpiarLibro(libroCrudo), idx = indicePlano(libro);
     let hechos = 0, fallos = 0;
-    const md = guia.replace(RE_PASAJE, (_, desde, hasta)=>{
+    const md = guia.replace(RE_PASAJE, (_, clave, desde, hasta)=>{
       const t = extraer(libro, idx, desde, hasta);
       if (!t){ fallos++; return '<blockquote class="pasaje falta">No se pudo recortar este pasaje. Léelo en el lector, en la página indicada.</blockquote>'; }
       hechos++;
-      return '<blockquote class="pasaje" data-palabras="' + t.split(/\s+/).length + '">\n\n' + t + '\n\n</blockquote>';
+      return '<blockquote class="pasaje' + (clave ? ' clave' : '') + '" data-palabras="' + t.split(/\s+/).length + '">\n\n' + t + '\n\n</blockquote>';
     });
     return { md, hechos, fallos };
   }
@@ -207,12 +213,23 @@
       const p = b.previousElementSibling;
       if (p && p.tagName === 'P' && /^Desde\s/.test(p.textContent)) p.classList.add('limites');
     });
+    // pasajes indispensables: título en rojo con sello, y cada pasaje con su guía envuelto en un bloque
+    doc.querySelectorAll('h3').forEach(h=>{
+      const m = h.textContent.match(/^(.*?)\s*·\s*indispensable\s*$/);
+      if (m){ h.textContent = m[1]; h.classList.add('clave'); const s = document.createElement('span'); s.className = 'sello'; s.textContent = 'indispensable'; h.append(s); }
+      const bloque = document.createElement('section'); bloque.className = 'bloque' + (m ? ' clave' : '');
+      h.before(bloque);
+      let n = h;
+      while (n && !(n !== h && /^(H2|H3|HR)$/.test(n.tagName))){ const sig = n.nextElementSibling; bloque.append(n); n = sig; }
+    });
     // índice: secciones (h2) y pasajes (h3)
     const lista = $('tocLista'); lista.innerHTML = '';
     let li = null, sub = null;
     doc.querySelectorAll('h2, h3').forEach(h=>{
-      h.id = slug(h.textContent);
-      const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent;
+      const titulo = h.firstChild && h.firstChild.nodeType === 3 && h.classList.contains('clave') ? h.firstChild.nodeValue : h.textContent;
+      h.id = slug(titulo);
+      const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = titulo;
+      if (h.classList.contains('clave')) a.className = 'clave';
       a.addEventListener('click', ()=> document.body.classList.remove('toc-abierto'));
       if (h.tagName === 'H2'){
         li = document.createElement('li'); li.append(a); lista.append(li); sub = null;
@@ -235,7 +252,7 @@
       const doc = $('doc');
       doc.innerHTML = marked.parse(r.md);
       preparar(doc);
-      $('estado').textContent = r.hechos + ' pasajes' + (r.fallos ? ' · ' + r.fallos + ' sin recortar' : '');
+      $('estado').textContent = r.hechos + ' pasajes · ' + doc.querySelectorAll('blockquote.pasaje.clave').length + ' indispensables' + (r.fallos ? ' · ' + r.fallos + ' sin recortar' : '');
       if (location.hash){ const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
     } catch(e){
       $('estado').textContent = 'no se pudo cargar';
@@ -250,6 +267,10 @@
   $('toggleToc').addEventListener('click', ()=> document.body.classList.toggle('toc-abierto'));
   $('proyeccion').addEventListener('click', e=>{
     const on = document.body.classList.toggle('proyeccion');
+    e.currentTarget.setAttribute('aria-pressed', on);
+  });
+  $('soloClave').addEventListener('click', e=>{
+    const on = document.body.classList.toggle('solo-clave');
     e.currentTarget.setAttribute('aria-pressed', on);
   });
   $('cap').addEventListener('change', e=> cargar(e.target.value));

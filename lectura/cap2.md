@@ -20,6 +20,40 @@ Los pasajes marcados como **indispensables** son los que sostienen el argumento 
 
 El capítulo II responde a una pregunta: si el inconsciente es así, ¿por qué el psicoanálisis lo describe como un drama familiar?
 
+## El capítulo en un minuto
+
+El psicoanálisis descubrió un inconsciente que produce y lo encerró en una historia de familia. El capítulo muestra cómo lo hizo: usando mal las tres operaciones del inconsciente, mediante cinco errores de razonamiento.
+
+| # | Error (paralogismo) | Sección | Qué hace | Página |
+|---|---|---|---|---|
+| 1 | Extrapolación | 3 | De los pedazos que el deseo conecta saca un objeto único y ausente, el falo, del que todos carecen | p. 79 |
+| 2 | *Double bind* | 4 | Ofrece una elección entre dos formas de lo mismo: ser «normal» o ser neurótico | p. 86 |
+| 3 | Aplicación | 5 | Traduce todo lo social a papá, mamá y yo | pp. 106–107 |
+| 4 | Desplazamiento | 7 | Deduce de lo prohibido lo que se deseaba | p. 120 |
+| 5 | El «después» | 8 | Pone primero a la familia y luego al mundo | p. 134 |
+
+Tres frases que sostienen todo lo demás:
+
+- Edipo existe y funciona, pero no es lo que el inconsciente produce (p. 80).
+- La pregunta que hay que hacerle al deseo es cómo funciona, no qué significa (p. 114).
+- El proceso no es la enfermedad: la enfermedad es el proceso interrumpido (p. 141).
+
+## El hilo, sección por sección
+
+Cada sección responde a una pregunta que dejó abierta la anterior.
+
+| Sección | Qué hace | Qué deja pendiente |
+|---|---|---|
+| 1. El imperialismo de Edipo | Plantea el problema: Edipo se estira hasta cubrirlo todo, y la frontera real pasa entre todos los Edipos y el inconsciente que fabrica | Hay que probarlo |
+| 2. Tres textos de Freud | Lo prueba en Freud: Schreber, *Pegan a un niño*, el balance de 1937 | Falta el mecanismo: cómo se hace |
+| 3. Síntesis conectiva | Primer mecanismo: de pedazos a personas, inventando algo que falta | Esas personas, ¿cómo quedan fijadas? |
+| 4. Síntesis disyuntiva | Segundo: casillas excluyentes y una falsa elección | ¿Y el mundo fuera de la familia? |
+| 5. Síntesis conjuntiva | Tercero: todo lo social se traduce a la familia. Tesis política: el deseo está en la base económica | Hace falta reunir lo visto |
+| 6. Recapitulación | Reúne los tres mecanismos en un solo error: carencia, ley, significante | ¿Quién fabrica todo esto? |
+| 7. Represión | La sociedad reprime el deseo por medio de la familia, que le devuelve una imagen falsa | Si Edipo no es la causa, ¿qué enferma? |
+| 8. Neurosis y psicosis | La causa es el choque constante entre deseo y sociedad; Edipo es una reacción | ¿Qué es entonces ese proceso? |
+| 9. El proceso | Separa el proceso de la enfermedad: neurosis, perversión y psicosis son tres maneras de detenerse | Qué sociedades hubo y qué hicieron con el deseo: capítulo III |
+
 ---
 
 ## 1. El imperialismo de Edipo (pp. 57–62)
@@ -1403,12 +1437,70 @@ Desde «Y lo que se ventila no es tan sólo» hasta «la esquizia y no el signif
 
 ---
 
-## Los cinco paralogismos, de un vistazo
+## Si alguien dice…
 
-| # | Nombre | Sección | En qué consiste |
-|---|---|---|---|
-| 1 | Extrapolación | 3 | De los objetos parciales se extrae un objeto único y ausente del que todos carecen |
-| 2 | *Double bind* | 4 | Se ofrece una elección entre dos formas de lo mismo |
-| 3 | Aplicación | 5 | Todo lo social se hace corresponder con papá, mamá y yo |
-| 4 | Desplazamiento | 7 | Se deduce de lo prohibido lo que se deseaba |
-| 5 | El «después» | 8 | Se pone primero a la familia y luego al mundo |
+Son las objeciones que este capítulo produce casi siempre. La última no tiene respuesta en el texto, y conviene decirlo así.
+
+| Si alguien dice | Lo que responde el texto | Página |
+|---|---|---|
+| «Entonces los padres no importan» | Importan como disparadores: ponen algo en marcha, pero no deciden su forma | p. 98 |
+| «Edipo no existe» | Existe y funciona. Lo que se niega es que sea una producción del inconsciente | p. 80 |
+| «El psicoanálisis inventó a Edipo» | No. Los pacientes llegan ya edipizados; el análisis da el último empujón | p. 127 |
+| «Están celebrando la locura» | Distinguen el proceso del enfermo de hospital, y describen sin adornos los fracasos | pp. 140–141 |
+| «Es un ataque a Lacan» | Lo separan de sus discípulos y le reconocen haber visto que Edipo es un mito. Le dejan una duda sobre la castración | pp. 58–59, p. 89 |
+| «¿Y qué proponen?» | Desedipizar en lugar de resolver: llegar adonde el problema no se plantea. Lo esperan desde dentro del análisis | pp. 87–88, p. 118 |
+| «Si la represión también se desea, ¿cómo saber qué deseo es verdadero?» | El texto no lo resuelve aquí. Pide «un análisis muy lento» y recuerda que son las mismas operaciones en usos opuestos | p. 122 |
+
+## Dónde el texto es discutible
+
+Son cuatro puntos donde la objeción es seria. Reconocerlos ayuda más que defenderlo todo.
+
+- **La respuesta a Lacan es rápida (pp. 116–117).** Dicen que las nociones estructurales arrastran un fondo religioso, pero lo afirman más que lo demuestran. Los lectores lacanianos lo consideran injusto.
+- **«El deseo es revolucionario» (p. 121).** Una página después admiten que la represión también se desea (p. 122). Las dos cosas quedan sin conciliar en este capítulo.
+- **La palabra «raza» (p. 91).** Viene de Rimbaud y significa pueblo o linaje. Hoy necesita esa aclaración.
+- **Proceso y enfermedad (p. 141).** La distinción es clara en el papel y difícil frente a una persona que sufre. Los propios autores escriben que ya no saben a cuál de las dos llamar locura.
+
+Tres simplificaciones de esta guía que alguien podría corregir:
+
+- El formulario sugiere que alguien lo diseñó. Para los autores es un modo de funcionar del inconsciente, sin autor.
+- «Virtual» no es lo mismo que «posible» en la filosofía de Deleuze. La guía los acerca para simplificar.
+- El falo, en Lacan, es un significante con una teoría propia. «Lo que falta» es una reducción.
+
+## Nombres en una línea
+
+Lo mínimo que hay que poder decir de cada uno. Son datos generales, no tomados del libro.
+
+| Nombre | En una línea |
+|---|---|
+| Freud, caso Schreber (1911) | Explica por el padre el delirio de un juez alemán que escribió sus memorias. Nunca lo trató: analizó el libro |
+| Freud, *Pegan a un niño* (1919) | Lee una fantasía de castigo como deseo del padre. La fase decisiva es una reconstrucción del analista |
+| Freud, *Análisis terminable e interminable* (1937) | Balance tardío sobre los límites de la cura. Ahí llama «roca» a la castración |
+| Lacan | Psicoanalista francés. Distingue lo imaginario (personas, imágenes) de lo simbólico (lugares, ley). En la psicosis faltaría el «Nombre-del-Padre» |
+| Melanie Klein | Descubrió los objetos parciales: el bebé se relaciona primero con partes, como el pecho, y no con personas |
+| Reich | Psicoanalista y marxista de los años treinta. Sostuvo que las masas desearon el fascismo, y que la familia transmite la represión social |
+| Bateson | Antropólogo. Llamó *double bind* a la situación de quien recibe dos órdenes contradictorias |
+| Laing y Cooper | Psiquiatras británicos de la antipsiquiatría. Laing describe la psicosis como un viaje |
+| Proust | Autor de *En busca del tiempo perdido*. Albertine es el gran amor del narrador |
+| Kant | Filósofo del siglo XVIII. De él vienen «paralogismo» y la distinción entre uso legítimo e ilegítimo |
+| Turner | Pintor inglés del siglo XIX. Sus últimas telas disuelven las formas en luz y niebla |
+
+## Avisos de edición y plan corto
+
+Cuatro cosas de la edición de Paidós que conviene avisar antes de leer:
+
+- **p. 64.** Donde dice que en el tercer tiempo el padre «ya ha aparecido», debe leerse «ya no aparece».
+- **p. 131.** «Indecible» es una errata por «indecidible».
+- **«Represión general» y «represión».** La primera es la social, que viene de fuera. La segunda es la psíquica, la que descubrió Freud.
+- **«Repudio».** Es lo que hoy se llama forclusión, el concepto de Lacan para la psicosis.
+
+Si el tiempo no alcanza, un pasaje por sección basta para seguir el argumento:
+
+1. Pasaje 1.2 (p. 58): la frontera entre todos los Edipos y el inconsciente que fabrica.
+2. Pasaje 2.1 (p. 63): Schreber leído por Freud.
+3. Pasaje 3.3 (p. 79): el primer error, la extrapolación.
+4. Pasaje 4.4 (p. 86): el segundo, el *double bind*.
+5. Pasaje 5.5 (pp. 106–107): el tercero, la aplicación.
+6. Pasaje 6.2 (pp. 114–115): cómo funciona, no qué significa.
+7. Pasaje 7.4 (p. 125): la doble operación que fabrica a Edipo.
+8. Pasaje 8.5 (p. 134): la causa que actúa todo el tiempo.
+9. Pasaje 9.5 (p. 141): el proceso como lo único universal.

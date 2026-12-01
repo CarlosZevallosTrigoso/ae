@@ -87,6 +87,7 @@
 
   /* modo proyección: solo títulos de pasaje y pasajes, letra grande */
   body.proyeccion #doc{font-size:23px; max-width:60ch}
+  body.proyeccion #doc h2.sin-pasajes{display:none}
   body.proyeccion #doc ul, body.proyeccion #doc > ol, body.proyeccion #doc > p:not(.limites), body.proyeccion #doc table, body.proyeccion #aviso{display:none}
 
   @media (max-width: 900px){
@@ -225,6 +226,12 @@
       h.before(bloque);
       let n = h;
       while (n && !(n !== h && /^(H2|H3|HR)$/.test(n.tagName))){ const sig = n.nextElementSibling; bloque.append(n); n = sig; }
+    });
+    // secciones sin pasajes (mapa, objeciones, nombres…): se ocultan en el modo «solo pasajes»
+    doc.querySelectorAll('h2').forEach(h=>{
+      let n = h.nextElementSibling, tiene = false;
+      while (n && n.tagName !== 'H2'){ if (n.classList.contains('bloque')){ tiene = true; break; } n = n.nextElementSibling; }
+      if (!tiene) h.classList.add('sin-pasajes');
     });
     // índice: secciones (h2) y pasajes (h3)
     const lista = $('tocLista'); lista.innerHTML = '';

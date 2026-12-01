@@ -60,6 +60,10 @@
   #doc p{margin:0 0 1em; hyphens:auto}
   #doc ul{margin:0 0 1.2em; padding-left:1.2em}
   #doc li{margin:0 0 .45em}
+  #doc li > ul, #doc li > ol{margin:.35em 0 .2em; padding-left:1.3em}
+  #doc li > ul > li, #doc li > ol > li{margin:0 0 .25em}
+  #doc section.bloque > ul{list-style:none; padding-left:0}
+  #doc section.bloque > ul > li{margin:0 0 .8em}
   #doc hr{border:0; margin:0}
   #doc a{color:var(--steel); text-decoration-thickness:1px; text-underline-offset:2px}
   #doc a.pag{text-decoration-style:dotted; white-space:nowrap}
@@ -83,7 +87,7 @@
 
   /* modo proyección: solo títulos de pasaje y pasajes, letra grande */
   body.proyeccion #doc{font-size:23px; max-width:60ch}
-  body.proyeccion #doc ul, body.proyeccion #doc > p:not(.limites), body.proyeccion #doc table, body.proyeccion #aviso{display:none}
+  body.proyeccion #doc ul, body.proyeccion #doc > ol, body.proyeccion #doc > p:not(.limites), body.proyeccion #doc table, body.proyeccion #aviso{display:none}
 
   @media (max-width: 900px){
     #toggleToc{display:inline-block}
@@ -114,7 +118,7 @@
   <main>
     <nav id="toc" aria-label="Secciones"><h2>Secciones</h2><ol id="tocLista"></ol></nav>
     <article>
-      <div id="aviso">Cada pasaje se recorta del texto del lector al abrir esta página. Los pasajes en rojo son los indispensables para seguir el argumento. Las páginas son de la edición Paidós y abren el lector en ese punto. Los resúmenes y las guías de lectura son interpretación; los ejemplos cotidianos de los resúmenes no están en el libro.</div>
+      <div id="aviso">Cada pasaje se recorta del texto del lector al abrir esta página. Los pasajes en rojo son los indispensables para seguir el argumento. Las páginas son de la edición Paidós y abren el lector en ese punto. Las introducciones y las guías de lectura son interpretación, escritas para quien lee el libro por primera vez; los ejemplos cotidianos no están en el libro.</div>
       <div id="doc"></div>
     </article>
   </main>
